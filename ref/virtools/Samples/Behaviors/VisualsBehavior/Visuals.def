@@ -1,9 +1,0 @@
-; Visuals.def : Declares the module parameters for the DLL.
-
- 
-DESCRIPTION  'Visuals Windows Dynamic Link Library'
-
-EXPORTS
-	CKGetPluginInfo
-	CKGetPluginInfoCount
-	RegisterBehaviorDeclarations

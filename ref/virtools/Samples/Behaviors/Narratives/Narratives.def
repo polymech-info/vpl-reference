@@ -1,9 +1,0 @@
-; Narratives.def : Declares the module parameters for the DLL.
-
-DESCRIPTION  'Narratives Windows Dynamic Link Library'
-
-EXPORTS
-	RegisterBehaviorDeclarations
-	CKGetPluginInfo
-	CKGetPluginInfoCount
-    

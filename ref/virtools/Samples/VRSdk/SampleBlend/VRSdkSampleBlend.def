@@ -1,9 +1,0 @@
-; VRSdkSampleBlend.def : Declares the module parameters for the DLL.
-
-LIBRARY      "VRSdkSampleBlend"
-
-EXPORTS
-    ; Explicit exports can go here
-	CKGetPluginInfo
-	CKGetPluginInfoCount
-	RegisterBehaviorDeclarations

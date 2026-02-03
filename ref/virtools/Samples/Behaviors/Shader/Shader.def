@@ -1,9 +1,0 @@
-; Shader.def : Declares the module parameters for the DLL.
-
-DESCRIPTION  'Shader Windows Dynamic Link Library'
-
-EXPORTS
-    ; Explicit exports can go here
-	RegisterBehaviorDeclarations
-	CKGetPluginInfo
-	CKGetPluginInfoCount

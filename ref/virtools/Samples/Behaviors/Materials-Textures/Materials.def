@@ -1,7 +1,0 @@
-; Materials.def : Declares the module parameters for the DLL.
-
-EXPORTS
-	CKGetPluginInfo
-	CKGetPluginInfoCount
-	RegisterBehaviorDeclarations
-    

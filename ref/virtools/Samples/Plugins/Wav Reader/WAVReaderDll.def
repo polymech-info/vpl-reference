@@ -1,9 +1,0 @@
-; WAvReaderDll.def : Declares the module parameters for the DLL.
-
- 
-DESCRIPTION  'Wav Reader extension'
-
-EXPORTS
-	CKGetReader
-	CKGetPluginInfo
-	CKGetPluginInfoCount

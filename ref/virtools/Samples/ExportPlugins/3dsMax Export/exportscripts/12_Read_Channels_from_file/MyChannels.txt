@@ -1,4 +1,0 @@
-SetChannel "Plane01_Mesh" "Red1" true true srcalpha invsrcalpha
-SetChannel "Plane01_Mesh" "Red2" true true one one
-SetChannel "Plane01_Mesh_SM1" "Purple1" true true srcalpha invsrcalpha
-SetChannel "Plane01_Mesh_SM1" "Purple2" true true one one

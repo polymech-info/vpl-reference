@@ -1,8 +1,0 @@
-; Editor.def : Declares the module parameters for the DLL.
-
-LIBRARY      "Editor"
-DESCRIPTION  'Editor Windows Dynamic Link Library'
-
-EXPORTS
-	GetVirtoolsPluginInfoCount
-	GetVirtoolsPluginInfo
