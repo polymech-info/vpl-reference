@@ -1,0 +1,9 @@
+Detect And Share
+
+03_Detect_And_Share_none.nmo: 4 materials, 4 meshes: No replacements.
+
+03_Detect_And_Share_material.nmo: 1 materials, 4 meshes. All material were identical so only one is used.
+
+03_Detect_And_Share_mesh.nmo: 4 materials, 4 meshes. Since the meshes use different materials, the exporter won't share the meshes.
+
+03_Detect_And_Share_materialandmesh.nmo: 1 materials, 2 meshes. The 3 cubes now use the same mesh.

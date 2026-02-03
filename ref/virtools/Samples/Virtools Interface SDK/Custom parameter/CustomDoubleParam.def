@@ -1,0 +1,9 @@
+; CustomDoubleParam.def : Declares the module parameters for the DLL.
+
+LIBRARY      "DoubleParamPlugin"
+
+EXPORTS
+    ; Explicit exports can go here
+	RegisterBehaviorDeclarations
+	CKGetPluginInfo
+	CKGetPluginInfoCount

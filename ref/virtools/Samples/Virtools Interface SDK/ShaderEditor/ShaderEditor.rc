@@ -1,0 +1,214 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\ShaderEditor.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 5,0,0,8
+ PRODUCTVERSION 5,0,0,8
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Dassault Systèmes\0"
+            VALUE "FileDescription", "ShaderEditor DLL"
+            VALUE "FileVersion", "5.0.0.8\0"
+            VALUE "InternalName", "ShaderEditor"
+            VALUE "LegalCopyright", "© 2008 Dassault Systèmes\0"
+            VALUE "LegalTrademarks", "© 2008 Dassault Systèmes\0"
+            VALUE "OriginalFilename", "ShaderEditor.DLL"
+            VALUE "ProductName", "Virtools"
+            VALUE "ProductVersion", "5.0.0.8\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_SHADEREDITORTOOLBAR DIALOGEX 0, 0, 406, 96
+STYLE DS_SETFONT | WS_CHILD
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    PUSHBUTTON      "N",IDC_NEW_SHADER,83,1,13,10
+    PUSHBUTTON      "Compile",IDC_COMPILE,128,2,36,9,BS_NOTIFY
+    PUSHBUTTON      "See Output",IDC_COMPILED_OUTPUT,226,2,37,9
+    PUSHBUTTON      "Compile All",IDC_COMPILE_ALL,168,2,41,9,BS_NOTIFY
+    PUSHBUTTON      "L",IDC_LOAD_SHADER,96,1,12,10
+    PUSHBUTTON      "S",IDC_SAVE_SHADER,108,1,12,10
+    CTEXT           "Static",IDC_STATIC_SHADER_MODE,20,5,44,8
+    PUSHBUTTON      "Protect",IDC_Hide,272,2,36,9,BS_NOTIFY
+    PUSHBUTTON      "UnProtect",IDC_CLARIFY,310,2,44,9
+END
+
+IDD_SHADEREDITOR DIALOG  0, 0, 301, 192
+STYLE DS_SETFONT | WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+IDD_SHADERDIALOG DIALOG  0, 0, 215, 13
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+FONT 8, "MS Sans Serif"
+BEGIN
+    COMBOBOX        IDC_COMBOSHADER,15,0,192,68,CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_SORT | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_SHADERCUSTOMFILEDIALOG DIALOGEX 0, 0, 200, 90
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    LTEXT           "This is where the standard controls will go!",IDC_REALFILEDIALOG,0,7,198,59,SS_SUNKEN | NOT WS_VISIBLE | WS_BORDER,WS_EX_TRANSPARENT
+    CONTROL         "Update current shader text",IDC_SAVESCURRENTSHADERTEXT,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,70,182,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_OPEN_FILE1          BITMAP                  "res\\Open_File_Setup1.bmp"
+IDB_OPEN_FILE2          BITMAP                  "res\\Open_File_Setup2.bmp"
+IDB_OPEN_FILE3          BITMAP                  "res\\Open_File_Setup3.bmp"
+IDB_SAVE_FILE1          BITMAP                  "res\\Save_File_Setup1.bmp"
+IDB_SAVE_FILE2          BITMAP                  "res\\Save_File_Setup2.bmp"
+IDB_SAVE_FILE3          BITMAP                  "res\\Save_File_Setup3.bmp"
+IDB_COMPILE1            BITMAP                  "res\\Compile_Setup1.bmp"
+IDB_COMPILE2            BITMAP                  "res\\Compile_Setup2.bmp"
+IDB_COMPILE3            BITMAP                  "res\\Compile_Setup3.bmp"
+IDB_NEW_FILE1           BITMAP                  "res\\New_File_Setup1.bmp"
+IDB_NEW_FILE2           BITMAP                  "res\\New_File_Setup2.bmp"
+IDB_NEW_FILE3           BITMAP                  "res\\New_File_Setup3.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_SHADERDIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 208
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 3
+    END
+
+    IDD_SHADERCUSTOMFILEDIALOG, DIALOG
+    BEGIN
+        RIGHTMARGIN, 198
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 79
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#endif //_WIN32
+#include "res\ShaderEditor.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"         // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

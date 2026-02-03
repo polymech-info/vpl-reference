@@ -1,0 +1,9 @@
+; FirstBehavior.def : Declares the module parameters for the DLL.
+
+ 
+DESCRIPTION  'FirstBehavior Windows Dynamic Link Library'
+
+EXPORTS
+	CKGetPluginInfo
+	CKGetPluginInfoCount
+	RegisterBehaviorDeclarations

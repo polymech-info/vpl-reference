@@ -1,0 +1,520 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 165
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 69
+    END
+
+    IDD_MAX2NMOEXPORT_DLG, DIALOG
+    BEGIN
+        BOTTOMMARGIN, 408
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 172, 76
+STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_TOOLWINDOW
+CAPTION "About Virtools Export"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,60,55,50,14
+    RTEXT           "Virtools File Exporter\n\nCopyright 2001-2005, Virtools",IDC_STATIC,57,17,101,29
+    GROUPBOX        "",IDC_STATIC,7,7,158,44
+    ICON            IDI_VIRTOOLS,IDC_STATIC,24,20,21,20,SS_REALSIZEIMAGE
+END
+
+IDD_MAX2NMOEXPORT_DLG DIALOGEX 0, 0, 273, 410
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Virtools Export..."
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL         "Export as Objects",IDC_RADIOEXPORTASOBJECTS,"Button",BS_AUTORADIOBUTTON,6,6,96,8
+    CONTROL         "Export as a Character",IDC_RADIOEXPORTASCHARACTER,
+                    "Button",BS_AUTORADIOBUTTON,6,18,96,8
+    CONTROL         "Export Animation Only",IDC_RADIOEXPORTASANIMATION,
+                    "Button",BS_AUTORADIOBUTTON,6,30,96,8
+    CONTROL         "Export Level (produce .cmo)",IDC_RADIOEXPORTASLEVEL,
+                    "Button",BS_AUTORADIOBUTTON,6,42,104,8
+    CONTROL         " Character Name :",IDC_STATIC,"Static",SS_LEFTNOWORDWRAP | WS_GROUP,110,10,65,11,WS_EX_STATICEDGE
+    EDITTEXT        IDC_EDITCHARACTERNAME,180,9,88,12,ES_AUTOHSCROLL
+    LTEXT           " Animation Name :",IDC_STATIC_ANIMNAME,110,25,65,11,0,WS_EX_STATICEDGE
+    EDITTEXT        IDC_EDITANIMATIONNAME,180,24,88,12,ES_AUTOHSCROLL
+    CONTROL         "",IDC_STATIC,"Static",SS_GRAYFRAME,0,54,273,1
+    GROUPBOX        "General Options",IDC_STATIC,6,59,264,55
+    CONTROL         "Export selection groups as places",IDC_CHECKGROUPASPLACE,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,70,121,10
+    CONTROL         "Rescale scene's unit",IDC_CHECKRESCALESCENE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,80,125,10
+    GROUPBOX        "Physique conversion",IDC_STATIC_PHYSIQUECONVERSION,140,252,126,33
+    CONTROL         "Convert to Skin",IDC_RADIOSKIN,"Button",BS_AUTORADIOBUTTON | WS_GROUP,147,262,100,10
+    CONTROL         "Convert to Morph Animation",IDC_RADIOMORPH,"Button",BS_AUTORADIOBUTTON,147,273,100,10
+    GROUPBOX        "Animation Options",IDC_STATIC,5,229,265,121
+    CONTROL         "Export Animation",IDC_CHECKEXPORTANIMATION,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,240,120,10
+    CONTROL         "Reset character animation's initial orientation",IDC_CHECKALIGNANIMATIONS,
+                    "Button",BS_AUTOCHECKBOX | BS_MULTILINE | WS_TABSTOP,10,249,120,18
+    CONTROL         "Ignore Single Key Animations",IDC_CHECK_IGNORE1KEYANIMATION,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,268,120,9
+    CONTROL         "Reduce Redundant Keys",IDC_CHECKREDUCEREDOUNDANTKEYS,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,279,120,8
+    LTEXT           "Threshold",IDC_STATIC_THRESHOLD,21,288,35,8
+    CONTROL         "",IDC_KEYSTHRESHOLD,"CustEdit",WS_TABSTOP,60,288,40,10
+    CONTROL         "",IDC_KEYSTHRESHOLDSPIN,"SpinnerControl",0x0,101,288,7,10
+    GROUPBOX        "Sampling Rate for Unsupported",IDC_STATIC_CONTROLLERSOUTPUT,154,289,111,57
+    LTEXT           "Mesh Deformation:",IDC_STATIC_CONTROLLERS1,160,303,61,10
+    CONTROL         "",IDC_MESH_STEP,"CustEdit",WS_TABSTOP,226,303,25,10
+    CONTROL         "",IDC_MESH_STEP_SPIN,"SpinnerControl",0x0,252,303,7,10
+    LTEXT           "3D Transfomation:",IDC_STATIC_CONTROLLERS2,160,313,62,10
+    CONTROL         "",IDC_CONT_STEP,"CustEdit",WS_TABSTOP,226,315,25,10
+    CONTROL         "",IDC_CONT_STEP_SPIN,"SpinnerControl",0x0,252,315,7,10
+    GROUPBOX        "Geometry Options",IDC_STATIC,5,116,129,108
+    CONTROL         "Export All Texture Coordinates",IDC_CHECKFORCEUVS,
+                    "Button",BS_AUTOCHECKBOX | NOT WS_VISIBLE | WS_DISABLED | WS_TABSTOP,10,209,120,8
+    CONTROL         "Split Mesh by Channel",IDC_CHECKSPLITMESH,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,140,120,8
+    CONTROL         "Export biped and bones geometry",IDC_CHECKBIPEDMESH,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,154,120,10
+    CONTROL         "Export Level of Detail",IDC_CHECKLOD,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,169,120,8
+    CONTROL         "Export Splines as Dummies",IDC_CHECKSPLINESASDUMMIES,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,184,115,8
+    GROUPBOX        "Material and Texture Options",IDC_MATERIAL_OPTIONSGROUP,139,116,131,108
+    CONTROL         "Export Both Materials of Shell Mtl",IDC_CHECKSHELLMATERIALASSINGLE,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,145,125,120,10
+    CONTROL         "Export Alpha Map (Opacity)",IDC_CHECKALPHAMAP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,145,136,120,10
+    CONTROL         "Store only texture filenames",IDC_CHECKSTOREFILENAMES,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,145,147,115,10
+    CONTROL         "Resize Textures",IDC_CHECKPOWER2,"Button",BS_AUTOCHECKBOX | BS_TOP | BS_MULTILINE | WS_TABSTOP,145,158,65,13
+    CONTROL         "Square",IDC_CHECKFORCERATIO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,216,158,35,8
+    COMBOBOX        IDC_COMBOFORCERATIOMETHOD,155,171,105,68,CBS_DROPDOWNLIST | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    GROUPBOX        "Detect and Share Identical",IDC_STATIC,140,70,125,35
+    CONTROL         "Animation",IDC_CHECKDASIANIMATION,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,145,80,48,8
+    CONTROL         "Mesh",IDC_CHECKDASIMESH,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,145,90,48,8
+    CONTROL         "Material",IDC_CHECKDASIMATERIAL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,210,80,46,8
+    CONTROL         "Texture",IDC_CHECKDASITEXTURE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,210,90,45,8
+    LTEXT           "File Compression Level : ",IDC_STATIC,22,100,76,11
+    CONTROL         "",IDC_CONT_COMPRESSION,"CustEdit",WS_TABSTOP,95,100,25,10
+    CONTROL         "",IDC_CONT_COMPRESSIONSPIN,"SpinnerControl",0x0,121,100,7,10
+    DEFPUSHBUTTON   "OK",IDOK,150,378,60,15
+    PUSHBUTTON      "Cancel",IDCANCEL,216,378,50,15
+    CONTROL         "Deactivate Mesh Channels",IDC_CHECKDEACTIVATEMESHCHANNELS,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,126,110,8
+    CONTROL         "Hide Helper Objects",IDC_CHECKHIDEHELPERS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,90,125,10
+    LTEXT           "Starting Camera :",IDC_STATIC_ANIMNAME2,110,40,65,11,0,WS_EX_STATICEDGE
+    EDITTEXT        IDC_EDITSTARTINGCAMERA,180,39,88,12,ES_AUTOHSCROLL
+    CONTROL         "Save to File",IDC_CHECKREPORT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,365,51,10
+    EDITTEXT        IDC_EDITREPORTFILENAME,19,381,98,12,ES_AUTOHSCROLL
+    GROUPBOX        "Report Options",IDC_STATIC,5,352,139,48
+    PUSHBUTTON      "...",IDC_BUTTON_GETREPORTFILE,123,382,11,10
+    CONTROL         "Read Channels Settings from file",IDC_CHECKCHANNELSETTINGS,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,145,186,120,10
+    EDITTEXT        IDC_EDITREADCHANNELSFILENAME,155,196,100,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "...",IDC_BUTTON_GETCHANNELFILE,257,198,10,10
+    COMBOBOX        IDC_COMBOREPORTLEVEL,65,364,71,48,CBS_DROPDOWNLIST | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_ALPHAREF_STEP,"CustEdit",WS_TABSTOP,227,211,25,10
+    CONTROL         "",IDC_ALPHAREF_STEP_SPIN,"SpinnerControl",0x0,253,211,7,10
+    LTEXT           "Alpha Ref Value",IDC_STATIC,157,212,66,10
+    PUSHBUTTON      "Default",IDC_DEFAULT,150,360,60,14
+    CONTROL         "Force Skin to Morph Animation",IDC_CHECK_FORCESKINTOMORPH,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,145,240,113,10
+    CONTROL         "Export Blend Shapes",IDC_EXPORTBLENDSHAPES,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,196,115,8
+    CONTROL         "Export Blend Shape Animations",IDC_EXPORTBLENDSHAPEANIMS,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,323,120,9
+    CONTROL         "Include blend shapes in morph controller",IDC_INCLUDEBLENDSHAPESINMORPHCONTROLLER,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,336,142,9
+    CONTROL         "Reduce Blend Shapes Redundant Keys",IDC_CHECKREDUCEREDOUNDANTKEYS_BLENDSHAPES,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,300,142,8
+    LTEXT           "Threshold",IDC_STATIC_THRESHOLD_BLENDSHAPES,22,310,35,8
+    CONTROL         "",IDC_KEYSTHRESHOLD_BLENDSHAPES,"CustEdit",WS_TABSTOP,60,310,40,10
+    CONTROL         "",IDC_KEYSTHRESHOLDSPIN_BLENDSHAPES,"SpinnerControl",0x0,101,310,7,10
+    LTEXT           "in [0, 1] ",IDC_STATIC_THRESHOLD_RANGE_BLENDSHAPES,113,311,27,8
+    LTEXT           "Blend shape weights anim sampling rate :",IDC_STATIC_CONTROLLERS3,155,324,68,16
+    CONTROL         "",IDC_BLENDSHAPES_STEP,"CustEdit",WS_TABSTOP,226,328,25,10
+    CONTROL         "",IDC_BLENDSHAPES_STEP_SPIN,"SpinnerControl",0x0,252,328,7,10
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+#if defined(APSTUDIO_INVOKED) || \
+    !(defined(MAX4) || defined(MAX6) || defined(MAX51) || defined(MAX7))
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 5,0,0,8
+ PRODUCTVERSION 5,0,0,8
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "3DS Max R3 Virtools Exporter"
+            VALUE "CompanyName", "Dassault Systèmes\0"
+            VALUE "FileDescription", "Max Exporter to Virtools (Plugin)"
+            VALUE "FileVersion", "5.0.0.8\0"
+            VALUE "InternalName", "Max2Nmo"
+            VALUE "LegalCopyright", "© 2008 Dassault Systèmes\0"
+            VALUE "LegalTrademarks", "© 2008 Dassault Systèmes\0"
+            VALUE "OriginalFilename", "Max2Virtools.dle"
+            VALUE "ProductName", "Virtools"
+            VALUE "ProductVersion", "5.0.0.8\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+#endif
+
+#if defined(APSTUDIO_INVOKED) || defined(MAX4)
+#if defined(APSTUDIO_INVOKED)
+VS_VERSION_INFO$(MAX4) VERSIONINFO
+#else
+VS_VERSION_INFO VERSIONINFO
+#endif
+ FILEVERSION 5,0,0,8
+ PRODUCTVERSION 5,0,0,8
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "3DS Max R4 Virtools Exporter"
+            VALUE "CompanyName", "Dassault Systèmes\0"
+            VALUE "FileDescription", "Max Exporter to Virtools (Plugin)"
+            VALUE "FileVersion", "5.0.0.8\0"
+            VALUE "InternalName", "Max2Nmo"
+            VALUE "LegalCopyright", "© 2008 Dassault Systèmes\0"
+            VALUE "LegalTrademarks", "© 2008 Dassault Systèmes\0"
+            VALUE "OriginalFilename", "Max2Virtools.dle"
+            VALUE "ProductName", "Virtools"
+            VALUE "ProductVersion", "5.0.0.8\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+#endif
+
+#if defined(APSTUDIO_INVOKED) || defined(MAX6)
+#if defined(APSTUDIO_INVOKED)
+VS_VERSION_INFO$(MAX6) VERSIONINFO
+#else
+VS_VERSION_INFO VERSIONINFO
+#endif
+ FILEVERSION 5,0,0,8
+ PRODUCTVERSION 5,0,0,8
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "3DS Max R6 Virtools Exporter"
+            VALUE "CompanyName", "Dassault Systèmes\0"
+            VALUE "FileDescription", "Max Exporter to Virtools (Plugin)"
+            VALUE "FileVersion", "5.0.0.8\0"
+            VALUE "InternalName", "Max2Nmo"
+            VALUE "LegalCopyright", "© 2008 Dassault Systèmes\0"
+            VALUE "LegalTrademarks", "© 2008 Dassault Systèmes\0"
+            VALUE "OriginalFilename", "Max2Virtools.dle"
+            VALUE "ProductName", "Virtools"
+            VALUE "ProductVersion", "5.0.0.8\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+#endif
+
+#if defined(APSTUDIO_INVOKED) || defined(MAX51)
+#if defined(APSTUDIO_INVOKED)
+VS_VERSION_INFO$(MAX51) VERSIONINFO
+#else
+VS_VERSION_INFO VERSIONINFO
+#endif
+ FILEVERSION 5,0,0,8
+ PRODUCTVERSION 5,0,0,8
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "3DS Max R5 Virtools Exporter"
+            VALUE "CompanyName", "Dassault Systèmes\0"
+            VALUE "FileDescription", "Max Exporter to Virtools (Plugin)"
+            VALUE "FileVersion", "5.0.0.8\0"
+            VALUE "InternalName", "Max2Nmo"
+            VALUE "LegalCopyright", "© 2008 Dassault Systèmes\0"
+            VALUE "LegalTrademarks", "© 2008 Dassault Systèmes\0"
+            VALUE "OriginalFilename", "Max2Virtools.dle"
+            VALUE "ProductName", "Virtools"
+            VALUE "ProductVersion", "5.0.0.8\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+#endif
+
+#if defined(APSTUDIO_INVOKED) || defined(MAX7)
+#if defined(APSTUDIO_INVOKED)
+VS_VERSION_INFO$(MAX7) VERSIONINFO
+#else
+VS_VERSION_INFO VERSIONINFO
+#endif
+ FILEVERSION 5,0,0,8
+ PRODUCTVERSION 5,0,0,8
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "3DS Max R7 Virtools Exporter"
+            VALUE "CompanyName", "Dassault Systèmes\0"
+            VALUE "FileDescription", "Max Exporter to Virtools (Plugin)"
+            VALUE "FileVersion", "5.0.0.8\0"
+            VALUE "InternalName", "Max2Nmo"
+            VALUE "LegalCopyright", "© 2008 Dassault Systèmes\0"
+            VALUE "LegalTrademarks", "© 2008 Dassault Systèmes\0"
+            VALUE "OriginalFilename", "Max2Virtools.dle"
+            VALUE "ProductName", "Virtools"
+            VALUE "ProductVersion", "5.0.0.8\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+#endif
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_MAX2NMOEXPORT_DLG DLGINIT
+BEGIN
+    IDC_COMBOFORCERATIOMETHOD, 0x403, 19, 0
+0x654e, 0x7261, 0x7365, 0x2074, 0x6f50, 0x6577, 0x2072, 0x666f, 0x3220, 
+"\000" 
+    IDC_COMBOFORCERATIOMETHOD, 0x403, 17, 0
+0x6f4c, 0x6577, 0x2072, 0x6f50, 0x6577, 0x2072, 0x666f, 0x3220, "\000" 
+    IDC_COMBOFORCERATIOMETHOD, 0x403, 18, 0
+0x6948, 0x6867, 0x7265, 0x5020, 0x776f, 0x7265, 0x6f20, 0x2066, 0x0032, 
+
+    IDC_COMBOREPORTLEVEL, 0x403, 19, 0
+0x654e, 0x7261, 0x7365, 0x2074, 0x6f50, 0x6577, 0x2072, 0x666f, 0x3220, 
+"\000" 
+    IDC_COMBOREPORTLEVEL, 0x403, 17, 0
+0x6f4c, 0x6577, 0x2072, 0x6f50, 0x6577, 0x2072, 0x666f, 0x3220, "\000" 
+    IDC_COMBOREPORTLEVEL, 0x403, 18, 0
+0x6948, 0x6867, 0x7265, 0x5020, 0x776f, 0x7265, 0x6f20, 0x2066, 0x0032, 
+
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_ASCIIEXP            "Max2Nmo"
+    IDS_CATEGORY            "Standard"
+    IDS_EXTENSION1          "NMO"
+    IDS_LONGDESC            "3D Studio MAX To Virtools Exporter"
+    IDS_SHORTDESC           "Virtools Export"
+    IDS_COPYRIGHT           "Copyright (c) 2000 Virtools"
+    IDS_PROGRESS_MSG        "Exporting file..."
+    IDS_VERSIONSTRING       "VirtoolsExport Version"
+    IDS_LIBDESCRIPTION      "Virtools file exporter"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// French (France) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRA)
+#ifdef _WIN32
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_REPORT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 340
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 226
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_REPORT DIALOG  0, 0, 347, 233
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Report Dlg"
+FONT 8, "Arial"
+BEGIN
+    EDITTEXT        IDC_EDITREPORT,7,7,333,198,ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | NOT WS_TABSTOP
+    PUSHBUTTON      "OK",IDOK,154,209,39,17
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_VIRTOOLS            ICON                    "res\\Virtools.ico"
+#endif    // French (France) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

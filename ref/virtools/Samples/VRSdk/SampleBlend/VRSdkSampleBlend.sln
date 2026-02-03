@@ -1,0 +1,21 @@
+Microsoft Visual Studio Solution File, Format Version 8.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VRSdkBlendingTexture", "VRSdkSampleBlend.vcproj", "{0D7EC5A5-7FAA-4D85-A5DA-14D9E0229696}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		Debug = Debug
+		Release = Release
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{0D7EC5A5-7FAA-4D85-A5DA-14D9E0229696}.Debug.ActiveCfg = Debug|Win32
+		{0D7EC5A5-7FAA-4D85-A5DA-14D9E0229696}.Debug.Build.0 = Debug|Win32
+		{0D7EC5A5-7FAA-4D85-A5DA-14D9E0229696}.Release.ActiveCfg = Release|Win32
+		{0D7EC5A5-7FAA-4D85-A5DA-14D9E0229696}.Release.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal
