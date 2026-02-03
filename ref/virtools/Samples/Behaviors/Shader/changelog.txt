@@ -1,0 +1,256 @@
+Support for Shader Effects (.fx) with Direct X 9
+Virtools 2.7 - 3.0
+_______________________________________________________________________________
+
+ ¤ Virer le default effect de la liste des effets (debug pour le moment).
+ ¤ Bug de ctrl+Z ou Alt+Enter dans l'éditeur.
+ ¤ Check utilisateur : les vertex decl/FVF et Vertex Shaders.
+ ¤ Check utilisateur : les noms des effects doivent être tous différents (au create effect et rename).
+ ¤ Voir pour avoir plus de messages d'erreur en output de la compil d'un effet (SDK update).
+ ¤ Pouvoir donner un meilleur message d'erreur en Compiled Output, extrait de l'output du fxc.exe (SDK update).
+ ¤ Tri des matériaux dans CK2_3D à faire.
+ ¤ Ajout du building blocks :
+	- Is Technique Supported
+	- Set Material Effect
+ ¤ Type structure pour les attributs d'une entity3d.
+ ¤ Définir dans quel space {object, world, worldview, WVP...} on veut un paramètre "entity3d".
+ ¤ Générer plus proprement les pins en fonction de l'effet - uniquement SetMFXParameters, comme pour le getrows.
+ ¤ Bug de system2video/video2system rasterizer dx9.
+	-> du au flipping des textures (changé, mais doit être arrangé pour la compatibilité).
+ ¤ Renommage de SetMFX.cpp en SetMFXParameters.cpp.
+ ¤ Selection et suppression multiple des effets dans le tree.
+ ¤ Deplacer les bb de "Effects/" vers une catégorie de type "Effects/General".
+ ¤ Binder le type Vector4D.
+ ¤ Faire une annotation type="color".
+
+ § Spec :
+	- Quels types marchent, et quels types ne marchent pas, et comment contourner.
+	- Affiner le choix des params éditable ou non, voir les constantes dans les shaders.
+	- Quelles limitations sur les objets rendus et matériaux.
+	- Signaler à l'utilisateur lorsqu'une sémantique n'est pas reconnue
+	(voir options générales de warning et autre).
+	- Spécifier la gestion des Defines et d'un ID3DXEffectCompiler.
+	- Spécifier les comportements en cas d'erreur / non support.
+		- Si le rasterizer n'est pas supporté, on utilise le materiau sous jascent.
+		- Si une technique forcée n'est pas validée, l'obj est affiché avec son mat sous jascent.
+		- Si aucune technique en findnextvalide n'est pas validée, l'objet est affiché avec son materiau sous jascent.
+
+ Tangent space :
+	- le building block met simplement un flag au mesh.
+	- à un moment avant le rendu, on regarde si la geom a changé, 
+	si ca a changé on recalc le tangent space et on met à jour le VB.
+	- attention, le mesh peut changer de topologie.
+	¤ l'algo ne marche pas bien, il faut voir avec l'algo de NormalMapper d'ATI.
+
+_______________________________________________________________________________
+
+Seconde itération : 
+ - Etoffer le CKMaterialEffect pour résoudre des problèmes de "clean up",
+ avoir un set de paramètre par effet de material effect.
+ - Rajouter un profiler de shaders.
+ - Binding automatique des paramètres sur des couleurs du material (sémantics).
+ - Déterminer les passerelles entre 3dsmax/XSI/Maya et les effets virtools.
+ - Documentation SDK des effets.
+ - Binding VSL des effets.
+
+Support X Box :
+Intégration Rasterizer vs. Manager
+ - Soit devient un objet rasterizer.
+ - Soit dev d'une seconde implémentation XBox.
+
+Intégration utilisateur :
+ 1) Passerelle complète :
+	- Prendre l'effet, le décomposer en Shaders + DX8Effect.
+	- Compiler le Vertex Shader avec xfxc.exe avec la target qui va bien.
+	- Compiler le Pixel Shader avec fxc.exe.
+	- Prendre l'output et rajouter les finals combiners à la fin.
+	- Gerer les paramters à la framework DX9 pour les Shaders.
+	- Au runtime :
+		- Compiler les Shaders déjà en asm.
+		- Compiler DX8FX.
+ 2) Intégration rapide :
+	- Rajouter une "config à la MP", donner la plateforme target DX9/XBOX.
+	- Si la target est XBox faire un .fx en 3 parties :
+	- partie 1 : vertex shader HLSL ou ASM.
+	- partie 2 : pixel shader ASM xps11.
+	- partie 3 : DX8Effect.
+ 3) Mix des techniques.
+
+_______________________________________________________________________________
+
+* 10/07/2003 : laurent@virtools.com
+ - Bugfix RenderOffscreenView avec techniques multipasses.
+ - Bugfix RenderOffscreenView gestion du copy paste et des locales optim.
+ - Binding register uniquement pour les vs.
+ - Bugfix de pas une seule passe valide.
+ - Bugfix de clean des paramètres "Technique" et "Find Next Valid Technique".
+ - Rajout de l'étoile si la technique n'est pas valide.
+ - Bugfix SetMaterialEffectTechnique output à false.
+ - Modif Effect editor view default effect.
+ - Bugfix clean des parameters.
+
+* 07/07/2003 : laurent@virtools.com
+ - Bugfix non chargement d'un materialeffect, si pas d'Effect Manager.
+ - Bugfix du default.fx, la LightDirection est à {0, 0, 1}.
+ - Configuration Debug n'utilise plus D3DX9D.DLL.
+ - Bugfix Material Setup "DoOneRender".
+ - Changement du MultiParamEditDlg en Modless : 
+	- Apply set les proriétés.
+	- Sur un changement d'effet ou un cleanup, la boite de dialog est modifiée.
+ - Binding des registers pour les automatics
+ - Suppression de l'inverse de View (IView) partout.
+ - Completion de TEXCOORD, COLOR, etc. mais colorisation de TEXCOORD?.
+ - Completion des Variables plutot que les Semantics.
+ - Bugfix de tooltip, maintenant fonctionnels.
+ - CK2_3D : Le Clear color affecte le clear.
+ - RstDX9 : Bugfix du Red/Green.
+ - RstDX9 : Texture X8R8G8B8 remplacé en A8R8G8B8 lorsque c'est possible.
+
+* 26/06/2003 : laurent@virtools.com
+ - Parameter operation "Get Texel Size".
+ - Optimisation du "Render Offscree View", avec utilisation du compID/fxparams.
+ en déclaré en local du bb.
+ - Ajout de la méthode CKRenderContext::SetOverriddenRendering.
+ - Building block "Render Scene With Material", utilisant l'overridding.
+ - SetPassDirect : passe au dela des passes publiques.
+ - Building block "Render Scene With Pass", utilisant l'overridding aussi.
+ - Chargement de l'effet par défaut en utilisant la mémoire.
+ - Gestion du fxc.exe placé dans le répertoire de dev.
+ - Bugfix du material Editor sans FX Manager (il est NULL).
+ - Ajout d'un bouton "Cleanup" pour les Effect Parameters.
+ - Effect, nouveau paramètre au link pour la suppression des paramètres en trop.
+ - Gestion d'un material pour le clear de background.
+ - Bugfix de ParameterOperation.
+
+* 24/06/2003 : laurent@virtools.com
+ - Type structure Rendertarget View.
+ - Building Block "RenderScene".
+ - Parameter operation "Create Rendertarget View".
+ - CKStructHelper et update à FALSE dans un param op.
+ - Parameter operation "Get Texture".
+ - Parameter operation "Get Rectangle".
+ - Parameter operation "Get Rectangle Texcoords".
+ - Building Block "RenderOffscreenView".
+ - Ajout d'un Render flags qui coupe les prochains clears et le prochain rendu.
+
+* 20/06/2003 : laurent@virtools.com
+ - Type enuméré des techniques et conversions vers le MaterialFX.
+ - Suppression des composants graphiques pour matériaux sur la GUI Effect.
+ - Ajout des icones et boutons de l'interface finale.
+ - Import/Export de fichier .fx.
+ - Début d'ajout des tooltips sur les icones.
+ - Bugfix de l'import de fichier.
+ - Bugfix de SetColumnCount sur VISplitterWnd. (Thomas)
+ - Modification de find next valid technique.
+ - Faire la version bien intégrée de la boucle de rendu avec gestion multipass.
+ - Bugfix rasterizer et coords de textures, CLRSTLoadVertexBuffer.
+ - Bugfix filename extraction.
+ - Bugfix compile all.
+
+* 18/06/2003 : laurent@virtools.com
+ - Added the tangent space inforation
+	- Normal as Normal
+	- Tangent as Texcoord[TextureCount]
+	- Binormal as Texcoord[TextureCount + 1]
+ - CLRSTLoadVertexBuffer, gestion des coords 3d de texture.
+ - RCKMesh::BuildTangentSpace() first implementation.
+ - Intégration des VISplitterWnd, ca déchire :)
+ - Load state pour la configuration par défault.
+ - Gestion de la 'Compiled output'.
+ - Bouton et popup pour choisir la version.
+ - CreateProcess pour compiler.
+ - Material Setup Toolbar.
+ - Syncro FX au niveau édition MaterialFX, utilise une notification CUIK.
+ - Support de la suppression et du renomage des effets.
+
+* 06/06/2003 : laurent@virtools.com
+ - OnLostDevice() et OnResetDevice() pour gerer le changement de rasterizer, 
+ et perte de device.
+ - Gestion OK du resizing et tout le reste.
+ - Bug fixed des post rendercallback : bug de la light qui vanish.
+ - Bug fixed du prelit mesh avec rendu delayé, maintenant seuls les mesh qui 
+ ont des matériaux avec shaders ont leur rendu délayé.
+ - Gestion d'un rasterizer non supporté.
+ - Bug fixed du changement de définition de FSAA 
+ (OnCreateDevice/OnDestroyDevice).
+ - Un shader clearcoat basic.
+
+* 02/06/2003 : laurent@virtools.com
+ - Premier BB, Set Material Effect Parameters, avec scan des params de l'effet, 
+ grace au settings.
+ - Correction du bug de close de l'Effect Editor.
+ - Amélioration du confort de l'utilisateur sur IHM : Disable d'editor, 
+ bonne syncro avec l'Effect Manager.
+ - Support préliminaire des effets multipass (non optimal en perfs).
+ - Ajout de la marge dans l'éditeur, et utilisation possible pour indiquer 
+ la position d'une erreur à la visual.
+ - Support des annotations : type="" : color, entity3d pour pos et matrice.
+ - Support de EyePos (à partir de ViewPoint).
+ - Exemple de perpixel lighting avec cartoon rendering.
+ - Gestion des IC avec le Material, ne sauvegarde pas l'état du material effect
+ juste ca présence.
+ - Set Material Effect Technique.
+ - Gestion complète des techniques reserved et pass reserved.
+ - Get Effect Capabilities : Platform, DxVersion, VSVersion, PSVersion.
+
+* 26/05/2003 : laurent@virtools.com
+ - Correction de set vertex shader à null dans le rasterizercontext.
+ - Mise en mémoire video de la texture utilisées.
+ - Bug de shared, basés sur les noms et pas les sémantics (trompage).
+ - Déplacement de BeginEffects() et EndEffects() dans le CKEffectManager.
+ - DoOneRender à la recompilation, mais pas sur les actions de debug.
+ - Sauvegarde et chargement d'un Material Effect d'une compo.
+ - Bugfix de MultiTree, qui ne doit pas être bindé à un Tree, car c'est pas
+ compatible. Greetz Thomas.
+ - Parcours et affichage des techniques et des paramètres.
+ - Rajout des icones dans les MultiTree, avec les int des resources en dur.
+
+* 20/05/2003 : laurent@virtools.com
+ - Coloration des mots clefs HLSL/FX, et sémantiques utiles à virtools.
+ - Coloration des intrinsics.
+ - Correction du bug de scroll.
+ - Output reliée à l'éditeur : lorsque l'on clic sur une ligne de l'output on 
+ arrive directement à la ligne dans l'éditeur.
+ - Renommer (F2) et supprimer effet (DEL).
+ - Compilation (F7) et GotoError (F4).
+ - Gestion d'une compilation foireuse qui ne tue pas l'effet précédent.
+
+* 15/05/2003 : laurent@virtools.com
+ - Ajout des automatics à l'interface.
+ - Reccuperation des parameters shared + semantic.
+ - Conversion des D3DXPARAMETERS en CKParameterLocal, utilisation du AppData 
+ des CKParameterLocal pour stocker les handles.
+ - Affichage des parametres dans un MultiParamEditDlg.
+ - Amélioration de la boucle de rendu.
+ - Pixel Shader et vertex shaders fonctionnels (avec les automatics).
+
+* 12/05/2003 : laurent@virtools.com
+ - CKMaterialEffect : structure rapide, gère le contenu de la boite de dlg 
+ de Material utilisant un FX.
+ - RCKPrimitiveBatch + CKMaterialGroup dans les Mesh pour les multisubs.
+ - Première implémentation avec modification de la boucle de rendu. Support
+ largement epuré, uniquement : Mesh Opaque/Multisubmaterial/Pas DynamicDP.
+ - Hack UIEffect pour creer un MaterialEffect sur un material.
+
+* 09/05/2003 : laurent@virtools.com
+ - Modification du processus de compilation.
+ - SaveData & LoadData du manager.
+
+* 07/05/2003 : laurent@virtools.com
+ - RCKEffect implémenté dans la DLL Effect/EffectManager.
+ - Editeur de texte uniquement en affichage.
+ - Compilation de l'effet avec output.
+
+* 06/05/2003 : laurent@virtools.com
+ - Création de CKEffect/RCKEffect : Entité gérant des techniques, des passes,
+ de la compilation et des paramètres.
+ - Architecture suivant les différentes couches : 
+	- Rasterizer : Bas niveau, permet de faire un support par plateforme,
+	assez lourd, sera fait plus tard lorsque ca fonctionnera.
+	- Entité CK2_3D : Tout ce qui est automanagé, moyennant pas mal de choses
+	difficiles et sensible, surtout au niveau de la portabilité.
+	- DLL1 : Manager + BB + Classe simple : Système aussi difficile, mais moins
+	pour le coté plateforme exclusive, ca encapsule l'information, et link 
+	toute seule dans son coin avec d3dx, mais de toute facon à besoin d'un 
+	représentant dans CK2_3D.
+	- DLL2 : CUIK Editor plugin : Editeur au dessus des 2 autres modules.

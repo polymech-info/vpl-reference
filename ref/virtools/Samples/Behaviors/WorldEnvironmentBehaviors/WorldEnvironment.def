@@ -1,0 +1,9 @@
+; WorldEnvironment.def : Declares the module parameters for the DLL.
+
+ 
+DESCRIPTION  'WorldEnvironment Windows Dynamic Link Library'
+
+EXPORTS
+	CKGetPluginInfo
+	CKGetPluginInfoCount
+	RegisterBehaviorDeclarations

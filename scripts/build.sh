@@ -4,6 +4,8 @@
 #   - First argument: Build type (Release or Debug, default: Debug)
 #   - Second argument: 'console' to build console variant instead
 
+export CMAKE_EXPORT_COMPILE_COMMANDS=1
+
 taskkill /F /IM blueprints-example_d.exe 2>/dev/null
 taskkill /F /IM blueprints-example-console_d.exe 2>/dev/null
 
@@ -16,10 +18,10 @@ BUILD_TYPE="${1:-Debug}"
 
 # Check if console variant requested
 if [ "$2" == "console" ]; then
-    TARGET="blueprints-example-console"
+    TARGET="nodehub-console"
     VARIANT="Console"
 else
-    TARGET="blueprints-example"
+    TARGET="nodehub"
     VARIANT="GUI"
 fi
 

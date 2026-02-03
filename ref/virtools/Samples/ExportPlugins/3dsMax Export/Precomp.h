@@ -1,0 +1,15 @@
+#pragma once
+
+#include "Max.h"
+#include "resource.h"
+#include "istdplug.h"
+#include "stdmat.h"
+#include "decomp.h"
+#include "shape.h"
+#include "interpik.h"
+#include "splshape.h"
+#include "shaders.h"
+#include "ISkin.h"
+#include "bmmlib.h"
+#include "BipExp.h"
+#include "Ge2Virtools.h"

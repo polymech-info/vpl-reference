@@ -1,0 +1,9 @@
+; VRSdkSampleWarp.def : Declares the module parameters for the DLL.
+
+LIBRARY      "VRSdkSampleWarp"
+
+EXPORTS
+    ; Explicit exports can go here
+	CKGetPluginInfo
+	CKGetPluginInfoCount
+	RegisterBehaviorDeclarations

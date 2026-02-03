@@ -1,0 +1,5 @@
+[2025-11-19 22:47:18:143] [debug] [blueprints] Logger level set to debug
+[2025-11-19 22:47:18:144] [info] [blueprints] Using graph file: ./BlueprintsGraph.json
+[2025-11-19 22:47:18:144] [info] [blueprints] Loading graph from: ./BlueprintsGraph.json
+[2025-11-19 22:47:18:145] [info] [blueprints] Context initialized
+[2025-11-19 22:47:18:155] [warning] [blueprints] WARNING: No Start blocks found in graph

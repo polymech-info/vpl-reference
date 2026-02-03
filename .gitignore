@@ -8,7 +8,7 @@ bin
 *.VC.opendb
 *.user
 *.ini
-*.json
 docs/html
 docs/docbook
-build
+node_modules
+last-run.log

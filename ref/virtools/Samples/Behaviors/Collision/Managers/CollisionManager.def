@@ -1,0 +1,7 @@
+; CK2UI.def : Declares the module parameters for the DLL.
+
+LIBRARY      "CollisionManager"
+DESCRIPTION  'CollisionManager Windows Dynamic Link Library'
+
+EXPORTS
+		CKGetPluginInfo
